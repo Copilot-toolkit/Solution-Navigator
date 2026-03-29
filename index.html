@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marsh · Partnership Solution Navigator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+/* ─── TOKENS ────────────────────────────────────────────────────────── */
+:root {
+  --navy:       #002C77;
+  --navy-deep:  #001A50;
+  --navy-mid:   #003D99;
+  --teal:       #00A8C7;
+  --teal-light: #E5F5F9;
+  --teal-mid:   #00C8EE;
+  --charcoal:   #1B222F;
+  --slate:      #3A4A5C;
+  --mist:       #8899AA;
+  --border:     #C8D8E8;
+  --bg:         #F4F7FB;
+  --surface:    #FFFFFF;
+
+  --sam:        #0083B0;
+  --sam-light:  #E6F3FA;
+  --sam-mid:    #00A8DC;
+  --pre:        #00B5CC;
+  --pre-light:  #E4F8FB;
+  --pre-mid:    #00D4EE;
+  --sc:         #E8531A;
+  --sc-light:   #FDF0EA;
+  --sc-mid:     #FF6B30;
+
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  --radius:   8px;
+  --radius-lg: 16px;
+  --shadow:   0 2px 12px rgba(0,44,119,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,44,119,0.14);
+
+  --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── RESET ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--charcoal);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* ─── TOPBAR ─────────────────────────────────────────────────────────── */
+.topbar {
+  background: var(--navy);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--teal);
+}
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-mark {
+  width: 32px; height: 32px;
+  background: var(--teal);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.logo-text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.logo-text span { color: #fff; font-weight: 600; }
+.score-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.score-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: var(--transition);
+}
+.score-pill .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+}
+.score-pill.active { color: #fff; border-color: rgba(255,255,255,0.35); }
+.score-pill.active .dot { opacity: 1; }
+.score-pill[data-partner="sam"].active { color: var(--sam-mid); border-color: var(--sam); }
+.score-pill[data-partner="pre"].active { color: var(--pre-mid); border-color: var(--pre); }
+.score-pill[data-partner="sc"].active  { color: var(--sc-mid);  border-color: var(--sc);  }
+.score-pill .val { font-size: 13px; font-weight: 700; }
+
+/* ─── HERO ───────────────────────────────────────────────────────────── */
+.hero {
+  background: var(--navy);
+  padding: 52px 24px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, rgba(0,168,199,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.2;
+  max-width: 560px;
+  margin-bottom: 16px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--teal);
+}
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  max-width: 520px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+.hero-partners {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.partner-chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid;
+}
+.partner-chip.sam { background: rgba(0,131,176,0.15); border-color: rgba(0,131,176,0.4); color: #4DC4F0; }
+.partner-chip.pre { background: rgba(0,181,204,0.15); border-color: rgba(0,181,204,0.4); color: #40D8EE; }
+.partner-chip.sc  { background: rgba(232,83,26,0.15);  border-color: rgba(232,83,26,0.4);  color: #FF8A5C; }
+
+/* ─── MAIN LAYOUT ────────────────────────────────────────────────────── */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .main { grid-template-columns: 1fr; }
+  .results-panel { order: -1; }
+}
+
+/* ─── FACT FIND PANEL ────────────────────────────────────────────────── */
+.fact-find {}
+
+.client-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+.client-card label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin-bottom: 8px;
+}
+.client-card input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0;
+}
+.client-card input::placeholder { color: var(--border); font-weight: 400; }
+.client-card-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+.score-key {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.score-key-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--slate);
+}
+.score-key-badge {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+.score-key-badge.s1 { background: #FFF3CD; color: #8A6200; }
+.score-key-badge.s2 { background: #FFE0B2; color: #7A3800; }
+.score-key-badge.s3 { background: #D4EDDA; color: #155724; }
+.score-key-sep { color: var(--border); margin: 0 4px; }
+
+/* ─── SECTION ────────────────────────────────────────────────────────── */
+.section {
+  margin-bottom: 24px;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.section-icon {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.section-icon.fleet  { background: var(--sam-light); }
+.section-icon.flood  { background: var(--pre-light); }
+.section-icon.safety { background: var(--sc-light);  }
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.section-sub {
+  font-size: 11.5px;
+  color: var(--mist);
+  margin-top: 1px;
+}
+
+/* ─── QUESTION CARD ──────────────────────────────────────────────────── */
+.q-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  margin-bottom: 8px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.q-card:hover { border-color: rgba(0,44,119,0.2); }
+.q-card.scored { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(0,44,119,0.06); }
+.q-statement {
+  font-size: 14px;
+  color: var(--charcoal);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.q-consider {
+  font-size: 11.5px;
+  color: var(--mist);
+  font-style: italic;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.q-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.score-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mist);
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.score-btn:hover { border-color: var(--navy); color: var(--navy); background: rgba(0,44,119,0.04); }
+.score-btn.active-1 { background: #FFF3CD; border-color: #D4AC00; color: #7A6200; }
+.score-btn.active-2 { background: #FFE0B2; border-color: #D47000; color: #7A3800; }
+.score-btn.active-3 { background: #D4EDDA; border-color: #2E7D32; color: #1B5E20; }
+.score-btn.clear-btn {
+  width: 28px; height: 28px;
+  font-size: 11px;
+  color: var(--border);
+  border-color: transparent;
+  font-weight: 400;
+}
+.score-btn.clear-btn:hover { color: var(--mist); border-color: var(--border); background: transparent; }
+.score-label {
+  font-size: 11px;
+  color: var(--mist);
+  margin-left: 4px;
+}
+
+/* ─── RESULTS PANEL ──────────────────────────────────────────────────── */
+.results-panel {
+  position: sticky;
+  top: 76px;
+}
+.results-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.results-header {
+  background: var(--navy);
+  padding: 20px 22px;
+}
+.results-header-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.results-header-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* Partner result block */
+.partner-result {
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+.partner-result:last-child { border-bottom: none; }
+
+.partner-result-header {
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.partner-result-header:hover { background: var(--bg); }
+
+.partner-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.partner-result-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--charcoal);
+  flex: 1;
+}
+.partner-score-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.score-number {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition: color var(--transition);
+  min-width: 28px;
+  text-align: right;
+}
+.score-max { font-size: 11px; color: var(--mist); font-weight: 400; }
+
+.match-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+.match-badge.none     { background: var(--bg); color: var(--mist); }
+.match-badge.mention  { background: #FFF8E1; color: #8A6200; }
+.match-badge.recommend{ background: #E3F2FD; color: #1565C0; }
+.match-badge.priority { background: #E8F5E9; color: #1B5E20; }
+
+.chevron {
+  font-size: 10px;
+  color: var(--mist);
+  transition: transform var(--transition);
+  margin-left: 4px;
+}
+.partner-result.open .chevron { transform: rotate(180deg); }
+
+/* Partner detail */
+.partner-detail {
+  display: none;
+  padding: 0 22px 20px;
+  border-top: 1px solid var(--border);
+}
+.partner-result.open .partner-detail { display: block; }
+
+.detail-section {
+  margin-top: 16px;
+}
+.detail-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin-bottom: 8px;
+}
+.detail-items {
+  list-style: none;
+}
+.detail-items li {
+  font-size: 12.5px;
+  color: var(--slate);
+  padding: 4px 0;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.4;
+}
+.detail-items li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--mist);
+}
+.detail-items.disc li::before { content: '•'; }
+.detail-items.arrow li::before { content: '▸'; }
+
+/* ─── EMAIL SECTION ──────────────────────────────────────────────────── */
+.email-section {
+  margin-top: 40px;
+}
+.email-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.email-section-sub {
+  font-size: 12px;
+  color: var(--mist);
+  margin-bottom: 20px;
+}
+
+.email-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  overflow: hidden;
+  opacity: 0.45;
+  transition: opacity var(--transition);
+}
+.email-card.relevant { opacity: 1; }
+
+.email-card-header {
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.email-card-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+.email-card-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid currentColor;
+}
+
+.email-meta {
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.email-meta-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+.email-meta-row:last-child { margin-bottom: 0; }
+.email-meta-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mist);
+  min-width: 52px;
+  flex-shrink: 0;
+}
+.email-meta-val {
+  font-size: 12.5px;
+  color: var(--charcoal);
+  font-weight: 500;
+}
+
+.email-body-wrap {
+  padding: 16px 22px;
+  position: relative;
+}
+.email-body {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--charcoal);
+  white-space: pre-wrap;
+  font-family: var(--font-body);
+  min-height: 60px;
+}
+.email-body .placeholder { color: var(--border); }
+.email-body .option-tag {
+  display: inline-block;
+  background: #FFF8E1;
+  color: #8A6200;
+  border: 1px solid #F0C040;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 2px 0;
+}
+
+.email-actions {
+  padding: 12px 22px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary {
+  background: var(--navy);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--navy-mid); }
+.btn-ghost {
+  background: transparent;
+  color: var(--navy);
+  border: 1.5px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--navy); background: rgba(0,44,119,0.04); }
+.btn-copied {
+  background: #2E7D32 !important;
+  color: #fff !important;
+}
+
+/* ─── EMPTY STATE ────────────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--mist);
+}
+.empty-state-icon { font-size: 32px; margin-bottom: 12px; opacity: 0.4; }
+.empty-state-text { font-size: 13px; line-height: 1.5; }
+
+/* ─── PROGRESS ───────────────────────────────────────────────────────── */
+.progress-wrap {
+  margin-bottom: 28px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 16px 22px;
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.progress-label { font-size: 12px; font-weight: 600; color: var(--navy); }
+.progress-count { font-size: 12px; color: var(--mist); }
+.progress-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--navy-mid));
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────────────────── */
+.footer {
+  background: var(--navy-deep);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 24px;
+  text-align: center;
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.3);
+}
+.footer span { color: rgba(255,255,255,0.5); }
+
+/* ─── UTILITY ────────────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+.mt-4 { margin-top: 4px; }
+.mt-8 { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-logo">
+      <div class="logo-mark">M</div>
+      <div class="logo-text"><span>Marsh</span> · Solution Navigator</div>
+    </div>
+    <div class="score-bar">
+      <div class="score-pill" data-partner="sam" id="pill-sam">
+        <div class="dot"></div>
+        <span>Samsara</span>
+        <span class="val" id="pill-sam-val">0</span>
+      </div>
+      <div class="score-pill" data-partner="pre" id="pill-pre">
+        <div class="dot"></div>
+        <span>Previsico</span>
+        <span class="val" id="pill-pre-val">0</span>
+      </div>
+      <div class="score-pill" data-partner="sc" id="pill-sc">
+        <div class="dot"></div>
+        <span>SafetyCulture</span>
+        <span class="val" id="pill-sc-val">0</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Partnership Risk Advisory</div>
+    <h1 class="hero-title">Match the right <em>solution</em> to the right client</h1>
+    <p class="hero-sub">Score each statement based on how true it is for your client. Recommendations and email templates update in real time.</p>
+    <div class="hero-partners">
+      <span class="partner-chip sam">Samsara · Fleet & Connected Operations</span>
+      <span class="partner-chip pre">Previsico · Flood Intelligence</span>
+      <span class="partner-chip sc">SafetyCulture · Workplace Safety</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT: FACT FIND -->
+  <div class="fact-find">
+
+    <!-- Client name -->
+    <div class="client-card">
+      <label for="client-name">Client name</label>
+      <input type="text" id="client-name" placeholder="Enter client or organisation name…" autocomplete="off">
+      <div class="client-card-divider"></div>
+      <div class="score-key">
+        <div class="score-key-item"><div class="score-key-badge s1">1</div> Possible / low exposure</div>
+        <div class="score-key-sep">·</div>
+        <div class="score-key-item"><div class="score-key-badge s2">2</div> Relevant / moderate</div>
+        <div class="score-key-sep">·</div>
+        <div class="score-key-item"><div class="score-key-badge s3">3</div> Definite / high priority</div>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-header">
+        <span class="progress-label">Questions scored</span>
+        <span class="progress-count"><span id="prog-num">0</span> of <span id="prog-total">0</span></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <!-- Questions injected by JS -->
+    <div id="questions-container"></div>
+
+  </div>
+
+  <!-- RIGHT: RESULTS -->
+  <div class="results-panel">
+    <div class="results-card">
+      <div class="results-header">
+        <div class="results-header-title">Recommendations</div>
+        <div class="results-header-sub">Updates as you score</div>
+      </div>
+      <div id="results-body">
+        <div class="empty-state">
+          <div class="empty-state-icon">◎</div>
+          <div class="empty-state-text">Score the questions on the left to see matched solutions appear here.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- EMAIL SECTION -->
+<div style="max-width:1100px;margin:0 auto;padding:0 24px 80px;" id="email-section-wrap">
+  <div class="email-section">
+    <div class="email-section-title">Email Templates</div>
+    <div class="email-section-sub">Client-facing introduction emails. Solutions with a score of 4+ are highlighted as relevant. Personalise the [bracketed] fields before sending.</div>
+    <div id="emails-container"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>Marsh Partnership Solution Navigator</span> · For internal use only · Client Executives &amp; Risk Managers
+</div>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────────
+const QUESTIONS = [
+  { section: "FLEET & VEHICLES", icon: "🚛", type: "fleet" },
+  { id:"q1",  statement:"The business operates a commercial vehicle fleet of 20 or more vehicles", consider:"Size, type and mix — cars, vans, HGVs, specialist vehicles", sam:3, pre:0, sc:0 },
+  { id:"q2",  statement:"Driver behaviour has been raised as a concern by leadership or insurers", consider:"Speeding, fatigue, distraction, harsh braking incidents or near misses", sam:3, pre:0, sc:0 },
+  { id:"q3",  statement:"The business has experienced a disputed, at-fault, or suspected fraudulent vehicle claim", consider:"Recency, cost, and whether video evidence was available to defend the claim", sam:3, pre:0, sc:0 },
+  { id:"q4",  statement:"Fleet insurance costs have risen at renewal or a difficult renewal is anticipated", consider:"Premium trend, loss ratio, underwriter sentiment toward the risk", sam:2, pre:0, sc:0 },
+  { id:"q5",  statement:"The business has regulatory obligations around driver hours, vehicle inspection, or compliance reporting", consider:"ELD mandate, HOS, DVIR, IFTA — paper vs digital management process", sam:2, pre:0, sc:0 },
+  { id:"q6",  statement:"The business manages trailers, plant, or high-value equipment dispersed across multiple locations", consider:"Remote asset visibility, utilisation tracking, theft or misuse risk", sam:1, pre:0, sc:0 },
+  { id:"q7",  statement:"Leadership does not have real-time visibility into where vehicles and drivers are at any given time", consider:"Current tracking or telematics capability and data quality", sam:1, pre:0, sc:0 },
+
+  { section: "PROPERTY & WEATHER RISK", icon: "🌊", type: "flood" },
+  { id:"q8",  statement:"The business occupies sites, depots, or warehouses in locations known or suspected to carry flood risk", consider:"Location, ground level, proximity to watercourses or drainage systems", sam:0, pre:3, sc:0 },
+  { id:"q9",  statement:"A flood at the primary site or a key operational location would result in significant business interruption or stock loss", consider:"BI exposure, stock value, recovery time, supply chain dependency", sam:0, pre:3, sc:0 },
+  { id:"q10", statement:"The business has experienced a flood event or near miss, or has not assessed its flood exposure", consider:"Past events, proximity to at-risk areas, awareness of surface water risk specifically", sam:0, pre:3, sc:0 },
+  { id:"q11", statement:"Current flood awareness relies on Environment Agency alerts or weather apps rather than site-specific monitoring", consider:"EA alerts cover rivers and coasts only — stormwater and surface water risk is missed", sam:0, pre:2, sc:0 },
+  { id:"q12", statement:"A flood-related claim has been made in the last five years, or flood risk has affected renewal pricing", consider:"Claims history, insurer commentary, any flood-related premium loading applied", sam:0, pre:2, sc:0 },
+  { id:"q13", statement:"The business has reporting obligations around physical climate risk or ESG metrics", consider:"TCFD, investor requirements, sustainability reporting, regulatory obligations", sam:0, pre:1, sc:1 },
+  { id:"q14", statement:"The business holds critical infrastructure, IT systems, or machinery in locations vulnerable to water ingress", consider:"Basement plant rooms, ground-floor server rooms, low-lying storage areas", sam:0, pre:1, sc:0 },
+
+  { section: "WORKFORCE & OPERATIONAL SAFETY", icon: "🦺", type: "safety" },
+  { id:"q15", statement:"The business has a significant frontline or operational workforce exposed to health and safety risk", consider:"Construction, manufacturing, logistics, hospitality, healthcare, warehousing", sam:0, pre:0, sc:3 },
+  { id:"q16", statement:"There has been a recordable workplace incident, near miss, or regulatory enforcement action in the last three years", consider:"Frequency, severity, RIDDOR notifications, HSE involvement", sam:0, pre:0, sc:3 },
+  { id:"q17", statement:"Safety inspections, audits, or pre-shift checks are carried out on paper or are inconsistent across sites", consider:"Paper vs digital, completion rates, how actions are tracked and closed", sam:0, pre:0, sc:3 },
+  { id:"q18", statement:"The business finds it difficult to demonstrate safety compliance to its insurer or regulator on request", consider:"Ability to produce audit trails, inspection records, corrective action evidence", sam:0, pre:0, sc:2 },
+  { id:"q19", statement:"Maintaining consistent safety standards across multiple sites, shifts, or teams is a known challenge", consider:"Multi-site operations, shift handover, contractor or subcontractor management", sam:0, pre:0, sc:2 },
+  { id:"q20", statement:"The business struggles to evidence its risk management approach to underwriters at renewal", consider:"Applies across fleet, flood, and safety — score for whichever is most relevant", sam:1, pre:1, sc:2 },
+  { id:"q21", statement:"Leadership lacks visibility into what is happening operationally across sites in real time", consider:"Reliance on manual reporting, lagging data, site manager phone calls", sam:0, pre:0, sc:1 },
+  { id:"q22", statement:"High staff turnover or frequent onboarding of new starters in safety-critical roles", consider:"Induction quality, training completion rates, consistency across cohorts", sam:0, pre:0, sc:1 },
+];
+
+const PARTNERS = {
+  sam: {
+    name: "Samsara",
+    tagline: "Fleet & Connected Operations",
+    color: "#0083B0",
+    light: "#E6F3FA",
+    max: QUESTIONS.filter(q=>q.sam).reduce((a,q)=>a+q.sam*3,0),
+    rightFor: [
+      "Operates a fleet of 20 or more commercial vehicles",
+      "Has had a disputed, at-fault, or suspected fraudulent vehicle claim",
+      "Driver behaviour is a known concern — speeding, fatigue, distraction",
+      "Needs ELD/HOS, DVIR, or IFTA compliance management",
+      "Fleet premium has risen or a difficult renewal is anticipated",
+      "Lacks real-time visibility into vehicle locations and driver activity",
+    ],
+    proofPoints: [
+      "50% reduction in accident frequency with AI dash cams",
+      "60% lower collision-related insurance claims",
+      "80 billion+ miles driven on the platform annually",
+      "#1 rated fleet driver app in App Store and Google Play",
+    ],
+    discoveryQs: [
+      "If a driver had an incident tomorrow, how quickly could you reconstruct exactly what happened?",
+      "How do you currently monitor driver behaviour — speeding, harsh braking, fatigue?",
+      "Have you ever had a claim you suspected was exaggerated, and struggled to dispute it?",
+      "Has your insurer ever asked for telematics or driver safety data at renewal?",
+    ],
+    emailSubject: "Your fleet risk exposure — and a conversation I think is worth having",
+    emailBody: (client) => `Hi ${client || "[Client name]"},
+
+[Personalise the opening — choose the most relevant trigger and delete the others:]
+
+[OPTION A — after a claim or incident]: Following our recent conversation about [the claim / the renewal outcome], I wanted to come back to you with something concrete.
+
+[OPTION B — ahead of renewal]: With your renewal [X months] away, I want to make sure we're going into that conversation with the strongest possible position — and that means having more than just a clean claims record to put in front of underwriters.
+
+[OPTION C — proactive]: I've been reviewing your risk profile and wanted to raise something specific on the fleet side.
+
+The direction of travel in the commercial motor market is clear: underwriters are increasingly differentiating between fleets that can evidence how their drivers perform and those that can't. A claims history alone no longer tells the full story, and the gap between clients who can demonstrate active risk management and those who can't is starting to show in premium outcomes.
+
+We've introduced a telematics and AI camera capability into our risk advisory offer through a partnership with Samsara. What this gives you is real-time data on driver behaviour, instant video evidence when incidents occur, and a documented safety record that changes what we can put in front of your insurer. For clients who've adopted it, the impact on disputed claims and renewal conversations has been material.
+
+I'm not suggesting you take this on face value — I'd rather show you what it looks like in practice. I can arrange a short session with the team, focused specifically on your fleet profile and the risk areas we've identified. No obligation, and it won't take more than 30 minutes.
+
+Would [suggested date] work for you and [fleet manager / ops director]?
+
+Best regards,
+[Your name]
+Marsh`,
+  },
+
+  pre: {
+    name: "Previsico",
+    tagline: "Flood Intelligence & Early Warning",
+    color: "#00B5CC",
+    light: "#E4F8FB",
+    max: QUESTIONS.filter(q=>q.pre).reduce((a,q)=>a+q.pre*3,0),
+    rightFor: [
+      "Has sites, depots, or warehouses in or near flood-risk areas",
+      "Has experienced flooding or a near miss — or hasn't assessed their exposure",
+      "Would face significant BI loss if a key site flooded",
+      "Relies on Environment Agency alerts — which miss surface water flooding",
+      "Has had a flood-related claim or flood has affected renewal pricing",
+      "Holds critical infrastructure or equipment in locations vulnerable to water ingress",
+    ],
+    proofPoints: [
+      "Up to 48 hours advance warning at property level",
+      "25m resolution — site-specific, not broad regional forecasts",
+      "Covers stormwater & surface water flooding (which EA alerts miss)",
+      "50%+ of flood impacts are mitigable with actionable early warnings",
+      "Trusted by Zurich, Liberty Specialty Markets, and Generali",
+    ],
+    discoveryQs: [
+      "How would you find out if one of your sites was going to flood in the next 24 hours?",
+      "Are any of your sites exposed to surface water flooding — not just rivers and coastlines?",
+      "If your primary site flooded tomorrow, what would that cost in downtime, stock, and BI?",
+      "Has your insurer ever asked about your flood monitoring or early warning capability?",
+    ],
+    emailSubject: "Flood risk at [site / location] — something I want to make sure is on your radar",
+    emailBody: (client) => `Hi ${client || "[Client name]"},
+
+Flood is consistently one of the most underestimated exposures we see in client risk profiles — not because businesses aren't aware of it, but because the intelligence most organisations rely on isn't specific enough to act on.
+
+The Environment Agency issues warnings for main rivers and coastal areas, which is useful as far as it goes. But surface water and stormwater flooding — water accumulating faster than drainage can cope with during intense rainfall — accounts for the majority of UK flood claims and typically gives little or no advance warning through standard channels. It doesn't always show up on standard flood risk maps either.
+
+[Personalise — include the most relevant of the following and delete the rest:]
+
+[If site exposure is known]: Based on what I know about [site / location], I think this warrants a closer look. The drainage and topography in that area means stormwater risk is higher than the standard flood zone classification might suggest.
+
+[If BI exposure is significant]: Given the operational dependency on [site / process], a flood event — even a relatively minor one — could have a disproportionate impact on your business interruption position. That's worth quantifying before it becomes a claims conversation.
+
+[If renewal is approaching]: With your renewal coming up, I'd like to be able to give your underwriter a clear picture of what flood monitoring you have in place — that's increasingly a question they're asking.
+
+We've brought in a capability through our partnership with Previsico that provides property-level flood forecasting up to 48 hours ahead, covering the surface water and stormwater risk that standard alerts miss. Zurich, Liberty Specialty Markets, and Generali have integrated it into their risk management and underwriting processes.
+
+I'd suggest the best starting point is a site-specific risk review — it takes around 30 minutes and will give us both a much clearer picture of the actual exposure.
+
+Worth a conversation?
+
+Best regards,
+[Your name]
+Marsh`,
+  },
+
+  sc: {
+    name: "SafetyCulture",
+    tagline: "Workplace Operations & Safety",
+    color: "#E8531A",
+    light: "#FDF0EA",
+    max: QUESTIONS.filter(q=>q.sc).reduce((a,q)=>a+q.sc*3,0),
+    rightFor: [
+      "Has a frontline workforce in construction, manufacturing, logistics, or hospitality",
+      "Safety inspections or audits are paper-based or inconsistent across sites",
+      "Has had a workplace incident, near miss, or enforcement action recently",
+      "Struggles to evidence safety compliance to insurers or regulators",
+      "Finds it difficult to maintain consistent standards across multiple sites",
+      "Leadership lacks real-time visibility into operational safety performance",
+    ],
+    proofPoints: [
+      "76,000+ organisations on the platform globally",
+      "49% average savings from safety & compliance improvements (Forrester)",
+      "60% reduction in time spent on reporting",
+      "1 billion+ checks completed on the platform per year",
+    ],
+    discoveryQs: [
+      "If your insurer asked for evidence of your safety practices tomorrow, how quickly could you provide it?",
+      "How confident are you that what's in your safety policy reflects what's actually happening on the ground?",
+      "How do you track corrective actions after an incident — what does follow-through look like?",
+      "How do you onboard new starters on safety procedures, and how do you know they've understood?",
+    ],
+    emailSubject: "Evidencing your safety programme — and why it matters more at renewal than it used to",
+    emailBody: (client) => `Hi ${client || "[Client name]"},
+
+Something has shifted in how underwriters approach operational safety at renewal, and I want to make sure you're ahead of it rather than encountering it for the first time across a table.
+
+The question used to be "have you had any incidents?" It's increasingly "can you show us how safety is managed across your operations?" — and for businesses with frontline workforces, the answer to that second question is harder to give with confidence if it relies on paper records, spreadsheets, or verbal assurances from site managers.
+
+[Personalise — include if relevant and delete the rest:]
+
+[After an incident or near miss]: Following [the recent incident / near miss], your underwriter will want to see evidence not just of what happened, but of what your safety management system looks like and what has changed as a result.
+
+[Pre-renewal]: As we build your renewal submission, I want to make sure we can give your underwriter a substantive answer to questions about how safety performance is monitored and evidenced across your sites.
+
+We've introduced SafetyCulture into our risk advisory offer specifically to address this. It replaces paper-based inspection and audit processes with a platform that gives real-time visibility into safety performance, captures corrective actions, and produces the kind of audit trail that underwriters find genuinely useful. Forrester's independent research found clients achieved an average 49% reduction in safety and compliance costs — but the immediate value for your renewal is a documented, credible risk management story.
+
+I'd like to show you what this looks like in practice for a business like yours. I can arrange a focused 30-minute session — no obligation — that would give you a clear view of whether this is the right fit.
+
+Would [suggested date] work for you and [safety lead / ops director]?
+
+Best regards,
+[Your name]
+Marsh`,
+  },
+};
+
+const COMBINED_EMAIL = (client, active) => {
+  const names = active.map(k => PARTNERS[k].name).join(", ");
+  return {
+    subject: "Your risk profile — a few areas I'd like to bring to your attention",
+    body: `Hi ${client || "[Client name]"},
+
+Following [our recent conversation / my review of your risk profile ahead of renewal], I wanted to pull together something more structured around the areas where I think we can add the most value beyond your core insurance programme.
+
+There are ${active.length} specific risk areas I'd like to bring to your attention, and in each case we've developed a capability through our partnership network that I think is directly relevant to your position.
+
+${active.includes('sam') ? `Fleet risk: The commercial motor market is moving toward telematics-evidenced underwriting — fleets that can demonstrate driver behaviour data and provide instant video evidence on claims are getting materially better outcomes than those that can't. We've introduced a capability through Samsara that addresses this directly, and I'd like to show you what it looks like for a fleet your size.
+
+` : ''}${active.includes('pre') ? `Flood exposure: Standard flood alerts don't cover surface water and stormwater flooding — the type that accounts for the majority of UK claims and typically gives little warning. Based on [your site at X / what I know about your locations], I think this is an exposure worth quantifying properly. We've brought in a property-level forecasting capability through Previsico that addresses exactly this gap.
+
+` : ''}${active.includes('sc') ? `Safety evidence: Underwriters are increasingly asking for substantive evidence of how operational safety is managed across sites — not just an absence of major incidents, but a documented, auditable picture of the system behind it. We've introduced SafetyCulture into our advisory offer to help clients build and evidence that picture, and the impact on renewal conversations has been significant.
+
+` : ''}Each of these is something I'd like to walk you through properly rather than cover in a single email. Could we find 45 minutes to go through the risk picture together and agree which to prioritise? I can bring the relevant specialists for whichever areas are most pressing.
+
+Best regards,
+[Your name]
+Marsh`
+  };
+};
+
+// ─── STATE ─────────────────────────────────────────────────────────────────
+const scores = {};
+let clientName = "";
+
+// ─── RENDER QUESTIONS ──────────────────────────────────────────────────────
+function renderQuestions() {
+  const container = document.getElementById("questions-container");
+  const totalQ = QUESTIONS.filter(q => q.id).length;
+  document.getElementById("prog-total").textContent = totalQ;
+
+  QUESTIONS.forEach(item => {
+    if (item.section) {
+      const secDiv = document.createElement("div");
+      secDiv.className = "section";
+      secDiv.innerHTML = `
+        <div class="section-header">
+          <div class="section-icon ${item.type}">${item.icon}</div>
+          <div>
+            <div class="section-title">${item.section}</div>
+          </div>
+        </div>
+      `;
+      container.appendChild(secDiv);
+      return;
+    }
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.id = `card-${item.id}`;
+    card.innerHTML = `
+      <div class="q-statement">${item.statement}</div>
+      <div class="q-consider">${item.consider}</div>
+      <div class="q-controls">
+        ${[1,2,3].map(n => `<button class="score-btn" data-q="${item.id}" data-score="${n}" onclick="setScore('${item.id}',${n})" title="Score ${n}">${n}</button>`).join("")}
+        <span class="score-label" id="label-${item.id}"></span>
+        <button class="score-btn clear-btn" onclick="clearScore('${item.id}')" title="Clear">✕</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// ─── SCORING ───────────────────────────────────────────────────────────────
+const LABELS = {1:"Possible", 2:"Relevant", 3:"High priority"};
+
+function setScore(id, score) {
+  scores[id] = score;
+  updateCard(id, score);
+  updateAll();
+}
+
+function clearScore(id) {
+  delete scores[id];
+  updateCard(id, null);
+  updateAll();
+}
+
+function updateCard(id, score) {
+  const card = document.getElementById(`card-${id}`);
+  card.classList.toggle("scored", score !== null);
+  const label = document.getElementById(`label-${id}`);
+  label.textContent = score ? LABELS[score] : "";
+  [1,2,3].forEach(n => {
+    const btn = card.querySelector(`[data-score="${n}"]`);
+    btn.className = "score-btn" + (score === n ? ` active-${n}` : "");
+  });
+}
+
+function calcScore(partner) {
+  return QUESTIONS.reduce((total, q) => {
+    if (!q.id || !scores[q.id]) return total;
+    return total + (scores[q.id] * (q[partner] || 0));
+  }, 0);
+}
+
+function getMatchLevel(score, max) {
+  const pct = max > 0 ? score / max : 0;
+  if (score === 0) return "none";
+  if (score < 4)  return "mention";
+  if (score < 8)  return "mention";
+  if (score < 14) return "recommend";
+  return "priority";
+}
+
+const MATCH_LABELS = {
+  none:      { text: "Not indicated", symbol: "–" },
+  mention:   { text: "Worth raising", symbol: "◌" },
+  recommend: { text: "Recommend",     symbol: "✓" },
+  priority:  { text: "Priority",      symbol: "★" },
+};
+
+// ─── UPDATE ALL ────────────────────────────────────────────────────────────
+function updateAll() {
+  // Progress
+  const scored = Object.keys(scores).length;
+  const total  = QUESTIONS.filter(q => q.id).length;
+  document.getElementById("prog-num").textContent = scored;
+  document.getElementById("progress-fill").style.width = `${(scored/total)*100}%`;
+
+  // Scores per partner
+  const results = {};
+  ["sam","pre","sc"].forEach(p => {
+    const s = calcScore(p);
+    const m = getMatchLevel(s, PARTNERS[p].max);
+    results[p] = { score: s, level: m };
+
+    // Topbar pills
+    const pill = document.getElementById(`pill-${p}`);
+    document.getElementById(`pill-${p}-val`).textContent = s;
+    pill.classList.toggle("active", s > 0);
+  });
+
+  renderResults(results);
+  renderEmails(results);
+}
+
+// ─── RESULTS PANEL ─────────────────────────────────────────────────────────
+function renderResults(results) {
+  const body = document.getElementById("results-body");
+  const hasAny = Object.values(results).some(r => r.score > 0);
+
+  if (!hasAny) {
+    body.innerHTML = `<div class="empty-state">
+      <div class="empty-state-icon">◎</div>
+      <div class="empty-state-text">Score the questions on the left to see matched solutions appear here.</div>
+    </div>`;
+    return;
+  }
+
+  // Sort by score descending
+  const sorted = ["sam","pre","sc"].sort((a,b) => results[b].score - results[a].score);
+
+  body.innerHTML = sorted.map(p => {
+    const pdata = PARTNERS[p];
+    const { score, level } = results[p];
+    const ml = MATCH_LABELS[level];
+    const isOpen = score >= 4;
+
+    return `<div class="partner-result ${isOpen ? 'open' : ''}" id="res-${p}">
+      <div class="partner-result-header" onclick="toggleResult('${p}')">
+        <div class="partner-dot" style="background:${pdata.color}"></div>
+        <div class="partner-result-name">${pdata.name}</div>
+        <div class="partner-score-display">
+          <div class="score-number" style="color:${score>0?pdata.color:'#C8D8E8'}">${score}</div>
+          <div class="score-max">/${pdata.max}</div>
+        </div>
+        <div class="match-badge ${level}">${ml.symbol} ${ml.text}</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="partner-detail">
+        <div class="detail-section">
+          <div class="detail-label">Right for this client if…</div>
+          <ul class="detail-items disc">
+            ${pdata.rightFor.map(x=>`<li>${x}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Key proof points</div>
+          <ul class="detail-items">
+            ${pdata.proofPoints.map(x=>`<li>${x}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Discovery questions</div>
+          <ul class="detail-items arrow">
+            ${pdata.discoveryQs.map(x=>`<li>${x}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function toggleResult(p) {
+  document.getElementById(`res-${p}`).classList.toggle("open");
+}
+
+// ─── EMAIL SECTION ─────────────────────────────────────────────────────────
+function renderEmails(results) {
+  const container = document.getElementById("emails-container");
+  const client = document.getElementById("client-name").value.trim();
+  const activePartners = ["sam","pre","sc"].filter(p => results[p].score >= 4);
+
+  let html = ["sam","pre","sc"].map(p => {
+    const pdata   = PARTNERS[p];
+    const score   = results[p].score;
+    const level   = results[p].level;
+    const ml      = MATCH_LABELS[level];
+    const relevant = score >= 4;
+    const body    = pdata.emailBody(client);
+
+    return `<div class="email-card ${relevant?'relevant':''}" id="email-${p}">
+      <div class="email-card-header">
+        <div class="email-card-title" style="color:${pdata.color}">${pdata.name}</div>
+        <div class="email-card-badge" style="color:${relevant?pdata.color:'#8899AA'};border-color:${relevant?pdata.color:'#C8D8E8'}">${ml.symbol} ${ml.text}</div>
+      </div>
+      <div class="email-meta">
+        <div class="email-meta-row">
+          <span class="email-meta-label">To</span>
+          <span class="email-meta-val">${client ? client + " — [email address]" : "[Client name] — [email address]"}</span>
+        </div>
+        <div class="email-meta-row">
+          <span class="email-meta-label">Subject</span>
+          <span class="email-meta-val">${pdata.emailSubject}</span>
+        </div>
+      </div>
+      <div class="email-body-wrap">
+        <div class="email-body">${escHtml(body)}</div>
+      </div>
+      <div class="email-actions">
+        <button class="btn btn-primary" onclick="copyEmail('${p}', this)">⎘ Copy email</button>
+        <button class="btn btn-ghost" onclick="showSubject('${p}')">Copy subject</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  // Combined email
+  if (activePartners.length >= 2) {
+    const combined = COMBINED_EMAIL(client, activePartners);
+    html += `<div class="email-card relevant" id="email-combined">
+      <div class="email-card-header">
+        <div class="email-card-title" style="color:var(--navy)">Combined — ${activePartners.map(p=>PARTNERS[p].name).join(" + ")}</div>
+        <div class="email-card-badge" style="color:var(--teal);border-color:var(--teal)">★ Multi-solution</div>
+      </div>
+      <div class="email-meta">
+        <div class="email-meta-row">
+          <span class="email-meta-label">To</span>
+          <span class="email-meta-val">${client ? client + " — [email address]" : "[Client name] — [email address]"}</span>
+        </div>
+        <div class="email-meta-row">
+          <span class="email-meta-label">Subject</span>
+          <span class="email-meta-val">${combined.subject}</span>
+        </div>
+      </div>
+      <div class="email-body-wrap">
+        <div class="email-body" id="combined-body">${escHtml(combined.body)}</div>
+      </div>
+      <div class="email-actions">
+        <button class="btn btn-primary" onclick="copyEmailText('combined-body', this)">⎘ Copy email</button>
+      </div>
+    </div>`;
+  }
+
+  container.innerHTML = html;
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function copyEmail(p, btn) {
+  const body = PARTNERS[p].emailBody(document.getElementById("client-name").value.trim());
+  copyToClipboard(body, btn);
+}
+
+function copyEmailText(id, btn) {
+  const el = document.getElementById(id);
+  copyToClipboard(el.innerText || el.textContent, btn);
+}
+
+function showSubject(p) {
+  const subj = PARTNERS[p].emailSubject;
+  navigator.clipboard.writeText(subj).catch(() => {});
+}
+
+function copyToClipboard(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.innerHTML;
+    btn.innerHTML = "✓ Copied";
+    btn.classList.add("btn-copied");
+    setTimeout(() => { btn.innerHTML = orig; btn.classList.remove("btn-copied"); }, 2000);
+  }).catch(() => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    const orig = btn.innerHTML;
+    btn.innerHTML = "✓ Copied";
+    btn.classList.add("btn-copied");
+    setTimeout(() => { btn.innerHTML = orig; btn.classList.remove("btn-copied"); }, 2000);
+  });
+}
+
+// ─── INIT ──────────────────────────────────────────────────────────────────
+renderQuestions();
+updateAll();
+
+document.getElementById("client-name").addEventListener("input", () => {
+  clientName = document.getElementById("client-name").value.trim();
+  const results = {};
+  ["sam","pre","sc"].forEach(p => {
+    results[p] = { score: calcScore(p), level: getMatchLevel(calcScore(p), PARTNERS[p].max) };
+  });
+  renderEmails(results);
+});
+</script>
+</body>
+</html>
